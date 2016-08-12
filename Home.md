@@ -74,6 +74,20 @@ Adapted to our particular use-case, we made a few modifications. Specifically, w
 
 As clusters are now added and removed dynamically, it is no longer necessary to specify a static value for k.
 
+## **Parameters**
+
+There are a lot of parameters that can be adjusted for the algorithm. The default values were determined mostly by trial and error, and showed good results for our test sets.
+
+* **decay** [0..1]: How heavily the cluster weights from the previous iteration are scaled down.
+* **tweetsPerBatch**: Amount of tweets per batch when streaming from disk, ignored when streaming from API.
+* **maxBatchCount**: Maximum amount of batches that are available when streaming from disk, ignored when streaming from API.
+* **dimensions**: Vector dimension count for vectorizing tweets with Hashing-TF.
+* **batchDuration**: Duration of a batch in seconds when streaming from API, ignored when streaming from disk.
+* **source**: Source of tweets, either *disk* (default) or *api*.
+* **runtime**: Flag to reduce console output, useful for runtime measurements.
+* **addThreshold**: A new centroid will be added for a tweet if distance to best matching centroid exceeds this value.
+* **mergeThreshold**: If distance between two clusters deceeds this value, they will be merged.
+
 ## **Cluster Selection and Representation**
 
 In order to evaluate the clustering for every cluster we calculating the average distance to of every tweet to the centroid to find out how similar the tweets are within the cluster. But then we also want to find the lowest distance to another cluster. This helps to find out how different the cluster is to other clusters.
