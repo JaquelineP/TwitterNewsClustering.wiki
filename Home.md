@@ -72,6 +72,8 @@ Adapted to our particular use-case, we made a few modifications. Specifically, w
 
 3. News events merge: If the distance between two previously distinct clusters deceeds a threshold, we assume that the clusters now deal with the same news event, and merge them by removing one of the centroids, and updating location and weight of the other.
 
+As clusters are now added and removed dynamically, it is no longer necessary to specify a static value for k.
+
 ## **Cluster Selection and Representation**
 
 In order to evaluate the clustering for every cluster we calculating the average distance to of every tweet to the centroid to find out how similar the tweets are within the cluster. But then we also want to find the lowest distance to another cluster. This helps to find out how different the cluster is to other clusters.
