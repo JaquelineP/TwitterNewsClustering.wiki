@@ -72,15 +72,13 @@ Adapted to our particular use-case, we made a few modifications. Specifically, w
 
 3. News events merge: If the distance between two previously distinct clusters deceeds a threshold, we assume that the clusters now deal with the same news event, and merge them by removing one of the centroids, and updating location and weight of the other.
 
-## **Cluster Evaluation**
+## **Cluster Selection and Representation**
 
 In order to evaluate the clustering for every cluster we calculating the average distance to of every tweet to the centroid to find out how similar the tweets are within the cluster. But then we also want to find the lowest distance to another cluster. This helps to find out how different the cluster is to other clusters.
 
 ![image alt text](https://raw.githubusercontent.com/JaquelineP/TwitterTextMining/master/slides/images/silhouette.png)
 
 The simplified silhouette can be -1 and 1. In the best case the similarity within the cluster is pretty high and the average distance to centroid is low. And therefore the first term converges to B and result of the division is 1. In the worst case the average distance to the centroid is a lot higher than the distance to the neighboring cluster. Therefore the first term converges to -A and the result of division is -1. Generally one could say the higher the silhouette score the better.
-
-## **Cluster Selection and Representation**
 
 To select interesting news events we only considering clusters with a minimum silhouette score (e.g. a range from 0.4 to 0.95) and a minimum number of tweets (e.g. 10). Clusters which fulfill those requirements in at least one batch are visible in the webapp.
 
