@@ -108,11 +108,15 @@ The above diagram shows how the number of clusters changes with new batches. The
 
 * **Data**: 300.000 Tweets 15.07.16 19:30 - 23:30 Uhr
 
-* **Experiment Setup: **run each experiment 3 times
+* **Experiment Setup**: run each experiment 3 times
 
 ### **Runtime**
 
 ![image alt text](https://raw.githubusercontent.com/JaquelineP/TwitterTextMining/master/slides/images/scaleout.png)
+
+In the chart above the clustering runtime per executor for a total number of 10 batches is shown.
+As one can see the higher the batch size the longer the execution time. But when the batch size double (e.g. from 10.000 to 20.000) the runtime is more than twice as much (e.g. from 19 min to 44 min). This is due to the fact that our streaming k-means algorithm is not linear.
+In addition the chart shows that our algorithm scales with the number of executors. When using more executors, the runtime gets lower.
 
 ### **Speedup**
 
