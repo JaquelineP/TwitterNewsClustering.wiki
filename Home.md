@@ -136,3 +136,5 @@ In addition the chart shows that our algorithm scales with the number of executo
 
 ![image alt text](https://raw.githubusercontent.com/JaquelineP/TwitterTextMining/master/slides/images/speedup.png)
 
+The above diagramm shows the relative speedup. The different colored lines represent again the different batch sizes and the purple line the ideal speedup.
+As the other chart also indicates our algorithm scales. In addition you can see that there is a higher speed up when using a bigger batch size. That is because it can be distributed better when having more tweets.
